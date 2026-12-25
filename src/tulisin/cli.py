@@ -25,7 +25,11 @@ def _handle_process(config: AppConfig) -> None:
             f"[bold cyan]Mengambil transkrip untuk {video_id}...[/bold cyan]",
             spinner="dots",
         ):
-            result = fetch_transcript(video_id, config.languages)
+            result = fetch_transcript(
+                video_id,
+                config.languages,
+                cookies_path=config.cookies_path,
+            )
             formatted = format_transcript(result, config.output_format)
             saved_path = save_transcript(
                 formatted,
@@ -48,7 +52,7 @@ def run() -> None:
         show_status(config)
         show_menu()
 
-        choice = console.input("\n[bold]Pilih menu (0-5): [/bold]").strip()
+        choice = console.input("\n[bold]Pilih menu (0-6): [/bold]").strip()
 
         if choice == "1":
             url = console.input("[cyan]Tempel link YouTube: [/cyan]").strip()
@@ -87,6 +91,23 @@ def run() -> None:
                 pause()
 
         elif choice == "5":
+            cookies_input = console.input(
+                "[cyan]Path file cookies.txt (ketik 'hapus' untuk mengosongkan, Enter untuk batal): [/cyan]"
+            ).strip()
+            if cookies_input.lower() == "hapus":
+                config.cookies_path = None
+            elif cookies_input:
+                candidate = Path(cookies_input)
+                if candidate.is_file():
+                    config.cookies_path = candidate
+                else:
+                    show_warning(f"File cookies tidak ditemukan: {candidate}")
+                    pause()
+            else:
+                show_warning("File cookies tidak diubah.")
+                pause()
+
+        elif choice == "6":
             _handle_process(config)
             pause()
 
@@ -95,5 +116,5 @@ def run() -> None:
             break
 
         else:
-            show_warning("Pilihan tidak valid, silakan masukkan angka 0 sampai 5.")
+            show_warning("Pilihan tidak valid, silakan masukkan angka 0 sampai 6.")
             pause()

@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
-from typing import List
+from typing import List, Optional
 
 
 class OutputFormat(str, Enum):
@@ -30,3 +30,4 @@ class AppConfig:
     output_dir: Path = field(default_factory=lambda: Path("./output"))
     languages: List[str] = field(default_factory=lambda: ["id", "en"])
     output_format: OutputFormat = OutputFormat.TXT
+    cookies_path: Optional[Path] = None

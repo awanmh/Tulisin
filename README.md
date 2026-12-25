@@ -8,6 +8,8 @@ CLI sederhana berbasis Python untuk mengekstrak transkrip (subtitle) video YouTu
 - Prioritas bahasa transkrip yang dapat disesuaikan (default: `id, en`).
 - Pilihan format output: `.txt`, `.srt`, dan `.json`.
 - Antarmuka terminal interaktif menggunakan `rich`.
+- Penanganan rate-limit (`IpBlocked` / `RequestBlocked`) dengan retry ringan dan fallback otomatis ke `yt-dlp`.
+- Dukungan opsional file `cookies.txt` untuk fallback `yt-dlp`.
 - Arsitektur modular dengan `src/` layout dan penanganan error terstruktur.
 
 ## Instalasi
@@ -37,7 +39,12 @@ Di menu interaktif, Anda dapat:
 2. Mengubah direktori penyimpanan (default: `./output`).
 3. Mengubah prioritas bahasa (contoh: `id,en`).
 4. Memilih format output (`txt`, `srt`, atau `json`).
-5. Memulai pengambilan transkrip.
+5. Mengatur path file `cookies.txt` secara opsional (digunakan saat fallback `yt-dlp` aktif).
+6. Memulai pengambilan transkrip.
+
+## Fallback `yt-dlp` & `cookies.txt`
+
+Jika `youtube-transcript-api` terkena rate-limit atau pemblokiran IP (`IpBlocked` / `RequestBlocked`), `tulisin` akan otomatis mencoba mengambil subtitle menggunakan `yt-dlp` (pastikan sudah ter-install via `pip install -e .` atau `pip install yt-dlp`). Jika diperlukan, Anda dapat mengekspor cookies browser ke format Netscape (`cookies.txt`) dan memasukkannya lewat menu `[5]` sebelum menjalankan pengambilan transkrip.
 
 ## Contoh Struktur Output
 

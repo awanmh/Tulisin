@@ -27,6 +27,12 @@ def show_status(config: AppConfig) -> None:
     table.add_row("Folder Simpan", f"[cyan]{config.output_dir}[/cyan]")
     table.add_row("Prioritas Bahasa", f"[magenta]{', '.join(config.languages)}[/magenta]")
     table.add_row("Format Output", f"[blue].{config.output_format.value}[/blue]")
+    cookies_display = (
+        f"[green]{config.cookies_path}[/green]"
+        if config.cookies_path
+        else "[dim][Opsional / tidak diatur][/dim]"
+    )
+    table.add_row("File Cookies", cookies_display)
 
     console.print(table)
     console.print()
@@ -38,7 +44,8 @@ def show_menu() -> None:
         "[bold cyan][2][/bold cyan] Ubah Direktori Penyimpanan\n"
         "[bold cyan][3][/bold cyan] Ubah Prioritas Bahasa (contoh: id,en)\n"
         "[bold cyan][4][/bold cyan] Ubah Format Output (txt / srt / json)\n"
-        "[bold green][5][/bold green] Mulai Ambil Transkrip\n"
+        "[bold cyan][5][/bold cyan] Atur File cookies.txt (opsional)\n"
+        "[bold green][6][/bold green] Mulai Ambil Transkrip\n"
         "[bold red][0][/bold red] Keluar"
     )
     console.print(Panel(menu_text, title="[bold]Menu[/bold]", border_style="white", box=box.ROUNDED))
